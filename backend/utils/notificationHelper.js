@@ -33,7 +33,8 @@ async function sendNotification({
 }
 
 /**
- * Sends a notification to all users matching a given role (e.g. 'superadmin').
+ * Sends a notification to all users matching a given role (e.g. 'superadmin')
+ * in a single INSERT ... SELECT query.
  */
 async function notifyRole({
   role,
@@ -46,21 +47,13 @@ async function notifyRole({
 }) {
   const executor = connection || db;
   try {
-    const [users] = await executor.query(
-      "SELECT id FROM users WHERE role = ?",
-      [role],
+    await executor.execute(
+      `INSERT INTO notifications (id, user_id, title, body, type, priority, order_id)
+       SELECT UUID(), id, ?, ?, ?, ?, ?
+       FROM users
+       WHERE role = ?`,
+      [title, body, type, priority, orderId, role],
     );
-    for (const u of users) {
-      await sendNotification({
-        userId: u.id,
-        title,
-        body,
-        type,
-        priority,
-        orderId,
-        connection: executor,
-      });
-    }
   } catch (err) {
     logger.error("Failed to notify role", {
       role,
