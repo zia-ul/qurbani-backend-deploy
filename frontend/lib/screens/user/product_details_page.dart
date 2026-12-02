@@ -255,6 +255,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         .toLowerCase();
     final orderDate = DateTime.tryParse(order['created_at'] ?? '');
     final bool isDelivered = deliveryStatus == 'delivered';
+    final bool isCancelled = deliveryStatus == 'cancelled';
     final bool canCancel = orderDate != null &&
         DateTime.now().difference(orderDate).inHours < 24 &&
         !const {'delivered', 'cancelled', 'sent', 'assigned'}
