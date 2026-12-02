@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+- Common backend notification helper (`backend/utils/notificationHelper.js`) with `sendNotification` and single-query `notifyRole`
+- Notifications for customer on delivery status change, admin on new order, and superadmin on new Qasab registration
+- Two-tier frontend `LocalCache` (`frontend/lib/utils/local_cache.dart`) using in-memory + `SharedPreferences` to reduce repeated DB/API calls
+
+### Fixed
+- Generate UUID `id` when inserting `admin_share_setups`
+- Hide **Cancel Order** button when order status is `sent`, `assigned`, `delivered`, or `cancelled`
+- Applied `dart fix --apply` cleanups across 16 Flutter files
+
 ## [2.36.0] - 2026-11-06
 
 ### Added
