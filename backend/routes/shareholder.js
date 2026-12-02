@@ -388,23 +388,27 @@ router.post(
       }
 
       // Notify customer of delivery status change
-      if (orderRows.length && orderRows[0].user_id) {
+      if (orderRows[0]?.user_id) {
         const { sendNotification } = require("../utils/notificationHelper");
-        const customerId = orderRows[0].user_id;
         const shareholderName = orderRows[0].shareholder_name || "Shareholder";
-        let notifTitle = "📦 Order Status Updated";
-        let notifBody = `Delivery status for ${shareholderName} (Order #${orderId.slice(0, 8)}) updated to ${delivery_status}.`;
-
-        if (delivery_status === "sent") {
-          notifTitle = "🚚 Out for Delivery";
-          notifBody = `${shareholderName} (Order #${orderId.slice(0, 8)}) has been sent for delivery.`;
-        } else if (delivery_status === "delivered") {
-          notifTitle = "✅ Order Delivered";
-          notifBody = `${shareholderName} (Order #${orderId.slice(0, 8)}) has been delivered successfully.`;
-        }
+        const shortOrderId = orderId.slice(0, 8);
+        const statusMap = {
+          sent: [
+            "🚚 Out for Delivery",
+            `${shareholderName} (Order #${shortOrderId}) has been sent for delivery.`,
+          ],
+          delivered: [
+            "✅ Order Delivered",
+            `${shareholderName} (Order #${shortOrderId}) has been delivered successfully.`,
+          ],
+        };
+        const [notifTitle, notifBody] = statusMap[delivery_status] || [
+          "📦 Order Status Updated",
+          `Delivery status for ${shareholderName} (Order #${shortOrderId}) updated to ${delivery_status}.`,
+        ];
 
         await sendNotification({
-          userId: customerId,
+          userId: orderRows[0].user_id,
           title: notifTitle,
           body: notifBody,
           type: "delivery_status",
