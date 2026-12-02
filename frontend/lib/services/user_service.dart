@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import '../utils/local_cache.dart';
 
 class UserService {
   static final String? _baseUrl =  dotenv.env['BASE_URL'];
@@ -15,19 +16,30 @@ class UserService {
   ///
   /// @return Map containing user profile data
   /// @throws Exception if profile fetch fails or user is not authenticated
-  static Future<Map<String, dynamic>> getProfile() async {
-    final token = await _storage.read(key: 'token');
+  static Future<Map<String, dynamic>> getProfile({
+    bool forceRefresh = false,
+  }) async {
+    final data = await LocalCache.getOrFetch<dynamic>(
+      'users_me',
+      () async {
+        final token = await _storage.read(key: 'token');
 
-    final res = await http.get(
-      Uri.parse('$_baseUrl/users/me'),
-      headers: {'Authorization': 'Bearer $token'},
+        final res = await http.get(
+          Uri.parse('$_baseUrl/users/me'),
+          headers: {'Authorization': 'Bearer $token'},
+        );
+
+        if (res.statusCode != 200) {
+          throw Exception('Failed to load profile');
+        }
+
+        return jsonDecode(res.body);
+      },
+      ttl: const Duration(minutes: 10),
+      forceRefresh: forceRefresh,
     );
 
-    if (res.statusCode != 200) {
-      throw Exception('Failed to load profile');
-    }
-
-    return jsonDecode(res.body);
+    return Map<String, dynamic>.from(data as Map);
   }
 
   /// Update profile
