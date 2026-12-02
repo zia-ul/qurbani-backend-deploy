@@ -1,5 +1,5 @@
 const db = require("../config/db");
-const logger = require("../config/logger");
+const logger = require("./logger");
 
 /**
  * Sends (inserts) a notification for a single user.
