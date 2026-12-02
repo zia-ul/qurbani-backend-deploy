@@ -389,6 +389,7 @@ router.post(
 
       // Notify customer of delivery status change
       if (orderRows.length && orderRows[0].user_id) {
+        const { sendNotification } = require("../utils/notificationHelper");
         const customerId = orderRows[0].user_id;
         const shareholderName = orderRows[0].shareholder_name || "Shareholder";
         let notifTitle = "📦 Order Status Updated";
@@ -402,11 +403,14 @@ router.post(
           notifBody = `${shareholderName} (Order #${orderId.slice(0, 8)}) has been delivered successfully.`;
         }
 
-        await connection.execute(
-          `INSERT INTO notifications (id, user_id, title, body, type, priority, order_id)
-           VALUES (UUID(), ?, ?, ?, 'delivery_status', 'high', ?)`,
-          [customerId, notifTitle, notifBody, orderId]
-        );
+        await sendNotification({
+          userId: customerId,
+          title: notifTitle,
+          body: notifBody,
+          type: "delivery_status",
+          orderId,
+          connection,
+        });
       }
 
       await connection.commit();

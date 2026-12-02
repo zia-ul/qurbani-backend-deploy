@@ -153,26 +153,13 @@ router.post(
       logger.info("User registered successfully", { userId, role, isAlreadyVerified });
 
       if (role === "admin") {
-        try {
-          const [superadmins] = await db.query(
-            "SELECT id FROM users WHERE role = 'superadmin'",
-          );
-          for (const sa of superadmins) {
-            await db.query(
-              `INSERT INTO notifications (id, user_id, title, body, type, priority)
-               VALUES (UUID(), ?, ?, ?, 'new_qasab', 'high')`,
-              [
-                sa.id,
-                "🆕 New Qasab Registration",
-                `${name} (${city}, ${country}) registered as a Qasab and is pending approval.`,
-              ],
-            );
-          }
-        } catch (notifErr) {
-          logger.error("Failed to notify superadmins of new Qasab", {
-            error: notifErr.message,
-          });
-        }
+        const { notifyRole } = require("../utils/notificationHelper");
+        await notifyRole({
+          role: "superadmin",
+          title: "🆕 New Qasab Registration",
+          body: `${name} (${city}, ${country}) registered as a Qasab and is pending approval.`,
+          type: "new_qasab",
+        });
       }
 
       if (!isAlreadyVerified) {

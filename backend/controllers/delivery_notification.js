@@ -7,6 +7,8 @@ const db = require('../config/db');
 // Optional but recommended: async error safety
 const asyncHandler = require('express-async-handler');
 
+const { sendNotification } = require('../utils/notificationHelper');
+
 async function createNotification({
   userId,
   title,
@@ -15,11 +17,7 @@ async function createNotification({
   type = 'delivery_status',
   priority = 'high'
 }) {
-  await db.execute(`
-    INSERT INTO notifications
-    (id, user_id, title, body, type, priority, order_id)
-    VALUES (UUID(), ?, ?, ?, ?, ?, ?)
-  `, [userId, title, body, type, priority, orderId]);
+  await sendNotification({ userId, title, body, orderId, type, priority });
 }
 
 async function notifyDeliveryPerson(orderId, deliveryPersonId) {
