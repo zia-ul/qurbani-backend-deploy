@@ -4,6 +4,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:provider/provider.dart';
 import 'package:Qurbani/services/currency_notifier.dart';
+import 'package:Qurbani/services/notification_poller.dart';
 import 'package:Qurbani/services/currency_service.dart';
 import 'wrapper_screen.dart';
 import 'theme/theme.dart';
@@ -87,6 +88,8 @@ void main() async {
       enableVibration: true,
     ),
   ], debug: true);
+
+  NotificationPoller.start();
 
   runApp(
     ChangeNotifierProvider(create: (_) => CurrencyNotifier(), child: MyApp()),
