@@ -73,7 +73,7 @@ class _RegisterPageState extends State<RegisterPage> {
   String? phoneNumber; // 9876543210
 
   String? countryISO; // Country ISO code for phone validation
-  String selectedCurrency = 'USD'; // Default currency preference
+  String selectedCurrency = 'INR'; // Default currency preference
   String? selectedCountryName;
   // String? selectedCity;
 
