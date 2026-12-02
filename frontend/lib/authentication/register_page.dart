@@ -685,6 +685,53 @@ class _RegisterPageState extends State<RegisterPage> {
                                                 ? "Please select gender"
                                                 : null,
                                           ),
+                                          const SizedBox(height: 12),
+                                          DropdownButtonFormField<String>(
+                                            initialValue: selectedCurrency,
+                                            items: const [
+                                              'INR',
+                                              'USD',
+                                              'AED',
+                                              'SAR',
+                                              'PKR',
+                                              'GBP',
+                                              'EUR',
+                                            ]
+                                                .map(
+                                                  (c) => DropdownMenuItem(
+                                                    value: c,
+                                                    child: Text(
+                                                      c,
+                                                      style: const TextStyle(
+                                                        color: Colors.black,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                )
+                                                .toList(),
+                                            onChanged: (v) {
+                                              if (v != null) {
+                                                setState(
+                                                  () => selectedCurrency = v,
+                                                );
+                                              }
+                                            },
+                                            decoration: const InputDecoration(
+                                              filled: true,
+                                              fillColor: AppTheme.bgGradientEnd,
+                                              labelText: "Currency",
+                                              contentPadding:
+                                                  EdgeInsets.symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 12,
+                                                  ),
+                                              border: OutlineInputBorder(
+                                                borderRadius: BorderRadius.all(
+                                                  Radius.circular(12),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
 
                                           const SizedBox(height: 8),
 
