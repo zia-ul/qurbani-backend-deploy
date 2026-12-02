@@ -23,6 +23,7 @@ import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:Qurbani/authentication/login_page.dart';
 import 'package:Qurbani/authentication/otp_verification_page.dart';
 import 'package:Qurbani/services/auth_service.dart';
+import 'package:Qurbani/widgets/currency_dropdown.dart';
 import 'package:Qurbani/terms_condition_dialog.dart';
 import 'package:Qurbani/widgets/success_error_popup.dart';
 import 'package:Qurbani/theme/theme.dart';
