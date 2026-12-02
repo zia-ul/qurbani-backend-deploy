@@ -256,13 +256,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     final orderDate = DateTime.tryParse(order['created_at'] ?? '');
     final bool isDelivered = deliveryStatus == 'delivered';
     final bool isCancelled = deliveryStatus == 'cancelled';
+    final bool isSentForDelivery =
+        deliveryStatus == 'sent' || deliveryStatus == 'assigned';
 
     bool canCancel = false;
     if (orderDate != null) {
       canCancel =
           DateTime.now().difference(orderDate).inHours < 24 &&
           !isDelivered &&
-          !isCancelled;
+          !isCancelled &&
+          !isSentForDelivery;
     }
 
     return Scaffold(

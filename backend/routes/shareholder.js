@@ -360,10 +360,13 @@ router.post(
         (s) => s.delivery_status === "delivered"
       );
 
-      // Check order payment status
+      // Check order payment status & user_id
       const [orderRows] = await connection.execute(
-        `SELECT payment_status FROM orders WHERE id = ?`,
-        [orderId]
+        `SELECT o.payment_status, o.user_id, s.shareholder_name
+         FROM orders o
+         JOIN shareholder_details s ON s.order_id = o.id
+         WHERE o.id = ? AND s.id = ?`,
+        [orderId, shareholderId]
       );
 
       const isPaid =
@@ -382,6 +385,28 @@ router.post(
         );
 
         logger.info("Order auto-completed", { orderId });
+      }
+
+      // Notify customer of delivery status change
+      if (orderRows.length && orderRows[0].user_id) {
+        const customerId = orderRows[0].user_id;
+        const shareholderName = orderRows[0].shareholder_name || "Shareholder";
+        let notifTitle = "📦 Order Status Updated";
+        let notifBody = `Delivery status for ${shareholderName} (Order #${orderId.slice(0, 8)}) updated to ${delivery_status}.`;
+
+        if (delivery_status === "sent") {
+          notifTitle = "🚚 Out for Delivery";
+          notifBody = `${shareholderName} (Order #${orderId.slice(0, 8)}) has been sent for delivery.`;
+        } else if (delivery_status === "delivered") {
+          notifTitle = "✅ Order Delivered";
+          notifBody = `${shareholderName} (Order #${orderId.slice(0, 8)}) has been delivered successfully.`;
+        }
+
+        await connection.execute(
+          `INSERT INTO notifications (id, user_id, title, body, type, priority, order_id)
+           VALUES (UUID(), ?, ?, ?, 'delivery_status', 'high', ?)`,
+          [customerId, notifTitle, notifBody, orderId]
+        );
       }
 
       await connection.commit();
