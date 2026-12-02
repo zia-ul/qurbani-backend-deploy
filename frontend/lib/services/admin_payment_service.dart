@@ -7,16 +7,14 @@ class PaymentService {
   static final String? _baseUrl =  dotenv.env['BASE_URL'];
   static const _storage = FlutterSecureStorage();
 
-  /**
-   * Retrieves the current admin's payment settings and configuration
-   *
-   * Fetches payment-related settings for the authenticated admin including
-   * payment method preferences, deadlines, and configuration options.
-   * Used for displaying and managing payment settings in the admin interface.
-   *
-   * @return Map containing payment settings data
-   * @throws Exception if fetch fails or admin is not authenticated
-   */
+  /// Retrieves the current admin's payment settings and configuration
+  ///
+  /// Fetches payment-related settings for the authenticated admin including
+  /// payment method preferences, deadlines, and configuration options.
+  /// Used for displaying and managing payment settings in the admin interface.
+  ///
+  /// @return Map containing payment settings data
+  /// @throws Exception if fetch fails or admin is not authenticated
   static Future<Map<String, dynamic>> getPaymentSettings() async {
     final token = await _storage.read(key: 'token');
     if (token == null) throw Exception("Not authenticated");

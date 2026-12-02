@@ -268,8 +268,9 @@ class _AdminOrdersPageState extends State<AdminOrdersPage>
       return matchesStatus && matchesSearch;
     }).toList();
 
-    if (filteredOrders.isEmpty)
+    if (filteredOrders.isEmpty) {
       return const Center(child: Text("No orders found"));
+    }
 
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -485,7 +486,7 @@ class FilterBar extends StatelessWidget {
           children: [
             Expanded(
               child: DropdownButtonFormField<String>(
-                value: processingFilter,
+                initialValue: processingFilter,
                 isExpanded: true,
                 decoration: const InputDecoration(
                   labelText: 'Processing',
@@ -509,7 +510,7 @@ class FilterBar extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: DropdownButtonFormField<String>(
-                value: deliveryFilter,
+                initialValue: deliveryFilter,
                 isExpanded: true,
                 decoration: const InputDecoration(
                   labelText: 'Delivery',

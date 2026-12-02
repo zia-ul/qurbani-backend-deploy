@@ -19,18 +19,16 @@ class RatingService {
     List<Map<String, dynamic>> ratings,
   )? mockSubmitRatings;
 
-  /**
-   * Retrieves existing ratings and order details for a specific order
-   *
-   * Fetches rating information and associated order details for display
-   * in the rating/review interface. Used to show current ratings or
-   * prepare the rating form for the user.
-   *
-   * @param orderId Unique identifier of the order to fetch ratings for
-   * @param userId Unique identifier of the user requesting the ratings
-   * @return Map containing rating data and order information
-   * @throws Exception if fetch fails or user is not authenticated
-   */
+  /// Retrieves existing ratings and order details for a specific order
+  ///
+  /// Fetches rating information and associated order details for display
+  /// in the rating/review interface. Used to show current ratings or
+  /// prepare the rating form for the user.
+  ///
+  /// @param orderId Unique identifier of the order to fetch ratings for
+  /// @param userId Unique identifier of the user requesting the ratings
+  /// @return Map containing rating data and order information
+  /// @throws Exception if fetch fails or user is not authenticated
   static Future<Map<String, dynamic>> getRatings(
     String orderId,
     String userId,

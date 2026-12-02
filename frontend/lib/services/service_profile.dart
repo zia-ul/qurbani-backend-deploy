@@ -8,16 +8,14 @@ class ProfileService {
   static const _storage = FlutterSecureStorage();
   static final String? _baseUrl =  dotenv.env['BASE_URL'];
 
-  /**
-   * Retrieves the authenticated user's profile information
-   *
-   * Fetches comprehensive user profile data including personal details,
-   * contact information, and account settings. Used for profile display
-   * and user account management throughout the application.
-   *
-   * @return Map containing user profile data
-   * @throws Exception if profile fetch fails or user is not authenticated
-   */
+  /// Retrieves the authenticated user's profile information
+  ///
+  /// Fetches comprehensive user profile data including personal details,
+  /// contact information, and account settings. Used for profile display
+  /// and user account management throughout the application.
+  ///
+  /// @return Map containing user profile data
+  /// @throws Exception if profile fetch fails or user is not authenticated
   static Future<Map<String, dynamic>> getProfile() async {
     final token = await _storage.read(key: 'token');
     if (token == null) throw Exception('Not authenticated');

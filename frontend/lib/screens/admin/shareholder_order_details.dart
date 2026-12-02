@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:Qurbani/screens/admin/add_animal_details.dart';
 import 'package:Qurbani/services/currency_notifier.dart';
 import 'package:flutter/material.dart';
 import 'package:Qurbani/services/admin_order_service.dart';
@@ -496,7 +495,7 @@ class _ShareholderOrderDetailsState extends State<ShareholderOrderDetails> {
             /// ================= STEP 1 PAYMENT =================
             if (paymentStatus == 'unpaid') ...[
               DropdownButtonFormField<String>(
-                value: _tempPaymentStatus[shareholderId] ?? 'unpaid',
+                initialValue: _tempPaymentStatus[shareholderId] ?? 'unpaid',
                 decoration: const InputDecoration(
                   labelText: 'Payment Status',
                   border: OutlineInputBorder(),
@@ -577,7 +576,7 @@ class _ShareholderOrderDetailsState extends State<ShareholderOrderDetails> {
             /// ================= STEP 2 ANIMAL =================
             if (isPaid && !hasAnimal) ...[
               DropdownButtonFormField<String>(
-                value: _tempAnimalId[shareholderId],
+                initialValue: _tempAnimalId[shareholderId],
                 decoration: const InputDecoration(
                   labelText: 'Select Animal',
                   border: OutlineInputBorder(),
@@ -619,7 +618,7 @@ class _ShareholderOrderDetailsState extends State<ShareholderOrderDetails> {
               /// SHARE NUMBER DROPDOWN
               if (_tempAnimalId[shareholderId] != null)
                 DropdownButtonFormField<int>(
-                  value: _tempShareNumber[shareholderId],
+                  initialValue: _tempShareNumber[shareholderId],
                   decoration: const InputDecoration(
                     labelText: 'Select Share Number',
                     border: OutlineInputBorder(),
@@ -733,7 +732,7 @@ class _ShareholderOrderDetailsState extends State<ShareholderOrderDetails> {
             /// ================= STEP 4 DELIVERY =================
             if (isPaid && hasAnimal && schedule != null) ...[
               DropdownButtonFormField<String>(
-                value: shareholder['delivery_status'] ?? 'pending',
+                initialValue: shareholder['delivery_status'] ?? 'pending',
                 decoration: const InputDecoration(
                   labelText: 'Delivery Status',
                   border: OutlineInputBorder(),

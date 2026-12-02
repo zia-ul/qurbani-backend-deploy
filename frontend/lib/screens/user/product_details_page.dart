@@ -294,7 +294,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     // final weight =
                     //     animal['details_weight']?.toString() ?? 'N/A';
                     final barcode = animal['barcode'] ?? 'N/A';
-                    final qurbani_datetime =
+                    final qurbaniDatetime =
                         animal['qurbani_datetime'] ?? 'N/A';
                     final photoUrlsRaw = animal['photo_urls'];
                     List<String> photoUrls = [];
@@ -345,7 +345,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             ],
                           ),
 
-                          Text("Qurbani Time: $qurbani_datetime"),
+                          Text("Qurbani Time: $qurbaniDatetime"),
                           if (photoUrls.isNotEmpty)
                             SizedBox(
                               height: 80,

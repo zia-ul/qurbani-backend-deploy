@@ -58,7 +58,6 @@ class _BookedPageState extends State<BookedPage> {
 
       // Re-fetch after cancellations
       orders = await OrderService.getUserOrders();
-    } catch (e) {
     } finally {
       if (mounted) {
         setState(() => isLoading = false);

@@ -40,15 +40,13 @@ class RequestService {
 
   static Future<List<Map<String, dynamic>>> Function()? mockGetUserRequests;
 
-  /**
-   * Retrieves all special requests submitted by the authenticated user
-   *
-   * Fetches the user's request history including pending, replied, and closed
-   * requests. Used for displaying request status and history in the user interface.
-   *
-   * @return List of request objects with details and status information
-   * @throws Exception if fetch fails or user is not authenticated
-   */
+  /// Retrieves all special requests submitted by the authenticated user
+  ///
+  /// Fetches the user's request history including pending, replied, and closed
+  /// requests. Used for displaying request status and history in the user interface.
+  ///
+  /// @return List of request objects with details and status information
+  /// @throws Exception if fetch fails or user is not authenticated
   static Future<List<Map<String, dynamic>>> getUserRequests() async {
     if (mockGetUserRequests != null) {
       return mockGetUserRequests!();

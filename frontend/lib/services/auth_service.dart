@@ -4,12 +4,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../models/user_model.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-/**
- * AuthService Class
- *
- * Singleton service class that provides authentication functionality.
- * Handles communication with authentication endpoints and manages user sessions.
- */
+/// AuthService Class
+///
+/// Singleton service class that provides authentication functionality.
+/// Handles communication with authentication endpoints and manages user sessions.
 class AuthService {
   // Secure storage instance for JWT tokens and user data
   static const _storage = FlutterSecureStorage();
@@ -53,16 +51,14 @@ class AuthService {
     return UserModel.fromJson(decoded['user']);
   }
 
-  /**
-   * Registers a new user account
-   *
-   * Sends user registration data to /auth/register endpoint.
-   * Handles comprehensive user information including personal details,
-   * contact information, and role preferences.
-   *
-   * @param data Map containing user registration data (name, email, password, etc.)
-   * @throws Exception if registration fails with server error message
-   */
+  /// Registers a new user account
+  ///
+  /// Sends user registration data to /auth/register endpoint.
+  /// Handles comprehensive user information including personal details,
+  /// contact information, and role preferences.
+  ///
+  /// @param data Map containing user registration data (name, email, password, etc.)
+  /// @throws Exception if registration fails with server error message
   static Future<void> register(Map<String, dynamic> data) async {
 
     final res = await http.post(
@@ -78,17 +74,15 @@ class AuthService {
     }
   }
 
-  /**
-   * Authenticates user credentials and establishes session
-   *
-   * Sends login request to /auth/login endpoint with email/password.
-   * On success, securely stores JWT token and user ID, then returns user data.
-   * Used by login screen to authenticate users and start sessions.
-   *
-   * @param data Map containing 'email' and 'password' keys
-   * @return UserModel containing authenticated user information
-   * @throws Exception if login fails with server error message
-   */
+  /// Authenticates user credentials and establishes session
+  ///
+  /// Sends login request to /auth/login endpoint with email/password.
+  /// On success, securely stores JWT token and user ID, then returns user data.
+  /// Used by login screen to authenticate users and start sessions.
+  ///
+  /// @param data Map containing 'email' and 'password' keys
+  /// @return UserModel containing authenticated user information
+  /// @throws Exception if login fails with server error message
   static Future<UserModel> login(Map<String, dynamic> data) async {
 
     final res = await http.post(
@@ -119,27 +113,23 @@ class AuthService {
     return UserModel.fromJson(user);
   }
 
-  /**
-   * Logs out the current user and clears session data
-   *
-   * Removes JWT token and user ID from secure storage, effectively
-   * ending the user's authenticated session.
-   */
+  /// Logs out the current user and clears session data
+  ///
+  /// Removes JWT token and user ID from secure storage, effectively
+  /// ending the user's authenticated session.
   static Future<void> logout() async {
     await _storage.delete(key: 'token');
     await _storage.delete(key: 'userId');
   }
 
-  /**
-   * Changes the authenticated user's password
-   *
-   * Sends password change request to /auth/change-password endpoint.
-   * Requires current password verification for security.
-   *
-   * @param currentPassword User's current password for verification
-   * @param newPassword New password to set
-   * @throws Exception if password change fails or user is not authenticated
-   */
+  /// Changes the authenticated user's password
+  ///
+  /// Sends password change request to /auth/change-password endpoint.
+  /// Requires current password verification for security.
+  ///
+  /// @param currentPassword User's current password for verification
+  /// @param newPassword New password to set
+  /// @throws Exception if password change fails or user is not authenticated
   static Future<void> changePassword(
     String currentPassword,
     String newPassword,
@@ -170,9 +160,7 @@ class AuthService {
     }
   }
 
-  /**
-   * Request password reset code
-   */
+  /// Request password reset code
   static Future<String> forgotPassword(String email) async {
     final res = await http.post(
       Uri.parse('$_baseUrl/auth/forgot-password'),
@@ -187,9 +175,7 @@ class AuthService {
     return data['message'] ?? 'Password reset code sent';
   }
 
-  /**
-   * Reset password with OTP code
-   */
+  /// Reset password with OTP code
   static Future<String> resetPassword({
     required String email,
     required String otp,
@@ -212,10 +198,8 @@ class AuthService {
     return data['message'] ?? 'Password reset successfully';
   }
 
-  /**
-   * Deletes the authenticated user's account
-   * Available for all roles except super_admin
-   */
+  /// Deletes the authenticated user's account
+  /// Available for all roles except super_admin
   static Future<String> deleteAccount() async {
     final token = await _storage.read(key: 'token');
     if (token == null) throw Exception('Not authenticated');
@@ -239,9 +223,7 @@ class AuthService {
     return data['message'] ?? 'Account deleted successfully';
   }
 
-  /**
-   * Verify account using 6-digit OTP
-   */
+  /// Verify account using 6-digit OTP
   static Future<String> verifyOtp({
     required String email,
     required String otp,
@@ -269,9 +251,7 @@ class AuthService {
     }
   }
 
-  /**
-   * Resend verification OTP code
-   */
+  /// Resend verification OTP code
   static Future<String> resendOtp(String email) async {
     final res = await http.post(
       Uri.parse('$_baseUrl/auth/resend-otp'),
@@ -293,9 +273,7 @@ class AuthService {
     }
   }
 
-  /**
-   * Send pre-registration OTP for email or mobile
-   */
+  /// Send pre-registration OTP for email or mobile
   static Future<Map<String, dynamic>> sendPreOtp({
     required String identifier,
     required String type, // 'email' or 'phone'
@@ -320,9 +298,7 @@ class AuthService {
     }
   }
 
-  /**
-   * Verify pre-registration OTP for email or mobile
-   */
+  /// Verify pre-registration OTP for email or mobile
   static Future<String> verifyPreOtp({
     required String identifier,
     required String otp,

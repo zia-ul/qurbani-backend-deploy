@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:Qurbani/services/auth_service.dart';
 import 'package:Qurbani/theme/theme.dart';
 import 'package:Qurbani/widgets/custom_toast.dart';
-import 'package:Qurbani/widgets/common_input_decoration.dart';
 import 'package:Qurbani/widgets/primary_btn.dart';
 
 class ResetPasswordPage extends StatefulWidget {

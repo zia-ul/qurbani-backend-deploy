@@ -1,21 +1,20 @@
-/**
- * Registration Page Widget
- *
- * This screen handles new user registration for the Qurbani application.
- * It provides a comprehensive form with multiple fields including personal
- * information, contact details, password creation, and role selection.
- *
- * Features:
- * - Multi-field registration form with validation
- * - Password strength checking and confirmation
- * - International phone number input
- * - Terms and conditions acceptance
- * - Role-based registration (User/Admin)
- * - Email verification flow after registration
- * - Currency preference selection
- * - Gender selection
- * - Address collection
- */
+/// Registration Page Widget
+///
+/// This screen handles new user registration for the Qurbani application.
+/// It provides a comprehensive form with multiple fields including personal
+/// information, contact details, password creation, and role selection.
+///
+/// Features:
+/// - Multi-field registration form with validation
+/// - Password strength checking and confirmation
+/// - International phone number input
+/// - Terms and conditions acceptance
+/// - Role-based registration (User/Admin)
+/// - Email verification flow after registration
+/// - Currency preference selection
+/// - Gender selection
+/// - Address collection
+library;
 
 import 'package:Qurbani/utils/logger.dart';
 import 'package:country_picker/country_picker.dart';
@@ -29,13 +28,11 @@ import 'package:Qurbani/widgets/success_error_popup.dart';
 import 'package:Qurbani/theme/theme.dart';
 import 'package:country_state_city/country_state_city.dart' as csc;
 
-/**
- * RegisterPage Widget
- *
- * A stateful widget that displays the comprehensive user registration form.
- * Handles new user account creation with multiple validation steps and
- * navigation to email verification upon successful registration.
- */
+/// RegisterPage Widget
+///
+/// A stateful widget that displays the comprehensive user registration form.
+/// Handles new user account creation with multiple validation steps and
+/// navigation to email verification upon successful registration.
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
 
@@ -43,13 +40,11 @@ class RegisterPage extends StatefulWidget {
   State<RegisterPage> createState() => _RegisterPageState();
 }
 
-/**
- * State class for RegisterPage
- *
- * Manages the complex registration form state including form validation,
- * password strength checking, terms acceptance, and user registration flow.
- * Handles multiple input controllers and state variables for form management.
- */
+/// State class for RegisterPage
+///
+/// Manages the complex registration form state including form validation,
+/// password strength checking, terms acceptance, and user registration flow.
+/// Handles multiple input controllers and state variables for form management.
 class _RegisterPageState extends State<RegisterPage> {
   // Global form key for validation management
   final _formKey = GlobalKey<FormState>();
@@ -410,11 +405,11 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
           ),
         );
-      };
+      }
     } catch (e, stack) {
       AppLogger.error('Register API failed', e, stack);
       ToastUtils.showError(
-        "${e.toString().replaceAll('Exception:', '').trim()}",
+        e.toString().replaceAll('Exception:', '').trim(),
       );
     } finally {
       if (mounted) setState(() => isLoading = false);
@@ -885,7 +880,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                           const SizedBox(height: 8),
 
                                           DropdownButtonFormField<csc.State>(
-                                            value: selectedState,
+                                            initialValue: selectedState,
                                             isExpanded: true,
                                             style: const TextStyle(
                                               color: Colors.black,
@@ -965,7 +960,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                           const SizedBox(height: 8),
 
                                           DropdownButtonFormField<csc.City>(
-                                            value: selectedCity,
+                                            initialValue: selectedCity,
                                             isExpanded: true,
                                             style: const TextStyle(
                                               color: Colors
