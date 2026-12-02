@@ -418,6 +418,17 @@ router.post("/", authMiddleware, async (req, res) => {
       ],
     );
 
+    await connection.execute(
+      `INSERT INTO notifications (id, user_id, title, body, type, priority, order_id)
+       VALUES (UUID(), ?, ?, ?, 'new_order', 'high', ?)`,
+      [
+        adminId,
+        "🛒 New Order Received",
+        `You have received a new order (#${orderId.slice(0, 8)}) for ${shareholders.length} share(s).`,
+        orderId,
+      ],
+    );
+
     await connection.commit();
 
     res.status(201).json({
