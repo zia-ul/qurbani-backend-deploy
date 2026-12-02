@@ -21,8 +21,10 @@ const saveVendorShareSetup = async (req, res) => {
       });
     }
 
+    const setupId = require("crypto").randomUUID();
     const query = `
       INSERT INTO admin_share_setups (
+        id,
         admin_id,
         total_shares,
         price_per_share,
@@ -32,7 +34,7 @@ const saveVendorShareSetup = async (req, res) => {
         delivery_fee,
         free_delivery_threshold
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON DUPLICATE KEY UPDATE
         total_shares = VALUES(total_shares),
         price_per_share = VALUES(price_per_share),
@@ -45,6 +47,7 @@ const saveVendorShareSetup = async (req, res) => {
     `;
 
     await db.query(query, [
+      setupId,
       vendorId,
       totalShares,
       pricePerShare,
