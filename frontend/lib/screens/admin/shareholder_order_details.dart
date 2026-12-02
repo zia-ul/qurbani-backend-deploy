@@ -733,9 +733,11 @@ class _ShareholderOrderDetailsState extends State<ShareholderOrderDetails> {
             if (isPaid && hasAnimal && schedule != null) ...[
               DropdownButtonFormField<String>(
                 initialValue: shareholder['delivery_status'] ?? 'pending',
-                decoration: const InputDecoration(
-                  labelText: 'Delivery Status',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: deliveryStatus == 'delivered'
+                      ? 'Delivery Status (Read-Only)'
+                      : 'Delivery Status',
+                  border: const OutlineInputBorder(),
                 ),
                 items: const [
                   DropdownMenuItem(value: 'pending', child: Text('Pending')),
@@ -748,11 +750,12 @@ class _ShareholderOrderDetailsState extends State<ShareholderOrderDetails> {
                     child: Text('Delivered'),
                   ),
                 ],
-                onChanged: (value) async {
-                  if (value == null) return;
-
-                  await _updateDeliveryStatus(shareholderId, value);
-                },
+                onChanged: deliveryStatus == 'delivered'
+                    ? null
+                    : (value) async {
+                        if (value == null) return;
+                        await _updateDeliveryStatus(shareholderId, value);
+                      },
               ),
             ],
           ],

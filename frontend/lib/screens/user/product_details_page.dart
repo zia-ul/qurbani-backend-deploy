@@ -256,8 +256,17 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     final orderDate = DateTime.tryParse(order['created_at'] ?? '');
     final bool isDelivered = deliveryStatus == 'delivered';
     final bool isCancelled = deliveryStatus == 'cancelled';
+    final bool isCompleted =
+        (order['status']?.toString().toLowerCase() == 'completed') ||
+        (shareholders.isNotEmpty &&
+            shareholders.every(
+              (s) =>
+                  s['processing_status']?.toString().toLowerCase() ==
+                  'completed',
+            ));
     final bool canCancel = orderDate != null &&
         DateTime.now().difference(orderDate).inHours < 24 &&
+        !isCompleted &&
         !const {'delivered', 'cancelled', 'sent', 'assigned'}
             .contains(deliveryStatus);
 
