@@ -138,7 +138,12 @@ class _AdminDirectoryPageState extends State<AdminDirectoryPage> {
 
                 return GridView.builder(
                   key: ValueKey(searchText),
-                  padding: const EdgeInsets.all(12),
+                  padding: EdgeInsets.fromLTRB(
+                    12,
+                    12,
+                    12,
+                    MediaQuery.of(context).padding.bottom + 32,
+                  ),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     childAspectRatio: 0.69,
