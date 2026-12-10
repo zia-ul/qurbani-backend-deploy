@@ -16,6 +16,7 @@ class AdminDirectoryPage extends StatefulWidget {
 
 class _AdminDirectoryPageState extends State<AdminDirectoryPage> {
   String searchText = '';
+  String selectedCategory = 'Qurbani';
   late Future<List<dynamic>> _adminsFuture;
 
   final Color parchmentBg = const Color(0xffF2E8D5);
@@ -69,7 +70,7 @@ class _AdminDirectoryPageState extends State<AdminDirectoryPage> {
       backgroundColor: parchmentBg,
       appBar: AppBar(
         title: const Text(
-          "Verified Qassab",
+          "Approved / Verified Centers",
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: AppTheme.bgGradientEnd,
@@ -85,14 +86,37 @@ class _AdminDirectoryPageState extends State<AdminDirectoryPage> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: Text(
-              "Each city has one verified qassab to ensure quality, transparency, and proper Qurbani management.",
+              "Each city has approved & verified centers for Qurbani and Daily Sale.",
               style: TextStyle(
                 fontSize: 12,
                 color: AppTheme.darkBgGradientStart,
               ),
               textAlign: TextAlign.center,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: ['Qurbani', 'Daily Sale'].map((cat) {
+                final isSelected = selectedCategory == cat;
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: ChoiceChip(
+                    label: Text(cat),
+                    selected: isSelected,
+                    selectedColor: AppTheme.primaryGreen,
+                    labelStyle: TextStyle(
+                      color: isSelected ? Colors.white : AppTheme.primaryGreen,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                    ),
+                    onSelected: (_) => setState(() => selectedCategory = cat),
+                  ),
+                );
+              }).toList(),
             ),
           ),
 
@@ -141,10 +165,10 @@ class _AdminDirectoryPageState extends State<AdminDirectoryPage> {
                   key: ValueKey(searchText),
                   padding: safeScrollPadding(context, horizontal: 12),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    childAspectRatio: 0.69,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
+                    crossAxisCount: 3,
+                    childAspectRatio: 0.72,
+                    crossAxisSpacing: 8,
+                    mainAxisSpacing: 8,
                   ),
                   itemCount: filteredAdmins.length,
                   itemBuilder: (context, index) =>

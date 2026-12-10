@@ -137,7 +137,38 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 20),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: AppTheme.primaryGreen.withValues(alpha: 0.18),
+                        ),
+                      ),
+                      child: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "How to Use",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              color: AppTheme.primaryGreen,
+                            ),
+                          ),
+                          SizedBox(height: 6),
+                          Text(
+                            "1. Open Market Place to browse Approved / Verified Centers for Qurbani or Daily Sale.\n"
+                            "2. Select your city center (e.g. Aligarh, Riyaz Colony) to book shares or place an order.\n"
+                            "3. Open My Qurbani to track animal assignment, schedule, and delivery.",
+                            style: TextStyle(fontSize: 12, height: 1.45),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
                     _buildSupportFooter(),
                   ],
                 ),
