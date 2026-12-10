@@ -166,7 +166,7 @@ class _AdminDirectoryPageState extends State<AdminDirectoryPage> {
                   padding: safeScrollPadding(context, horizontal: 12),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
-                    childAspectRatio: 0.72,
+                    childAspectRatio: 0.58,
                     crossAxisSpacing: 8,
                     mainAxisSpacing: 8,
                   ),
