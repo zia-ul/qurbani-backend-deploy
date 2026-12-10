@@ -161,12 +161,16 @@ class _AdminDirectoryPageState extends State<AdminDirectoryPage> {
                   return const Center(child: Text("No verified qassabs found"));
                 }
 
+                final width = MediaQuery.of(context).size.width;
+                final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+                final crossAxisCount = width >= 600 ? 4 : 3;
+                final aspectRatio = (0.58 / textScale).clamp(0.42, 0.72);
                 return GridView.builder(
                   key: ValueKey(searchText),
                   padding: safeScrollPadding(context, horizontal: 12),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    childAspectRatio: 0.58,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    childAspectRatio: aspectRatio,
                     crossAxisSpacing: 8,
                     mainAxisSpacing: 8,
                   ),
