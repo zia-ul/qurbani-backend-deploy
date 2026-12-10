@@ -171,6 +171,9 @@ app.use("/api", require("../routes/public_admin_routes"));
 // user-related routes (profile, ratings, requests, delivery-boys)
 app.use('/api', userRoutes); // This mounts /api/profile, /api/ratings, /api/requests, /api/delivery-boys
 
+// Daily Meat Sale routes (Halal/Zabiha weight-transparent sales)
+app.use("/api/daily-sale", require("../routes/daily_sale"));
+
 // Swagger API docs
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
