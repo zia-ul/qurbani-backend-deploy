@@ -1,6 +1,7 @@
 import 'package:Qurbani/screens/admin/shareholder_order_details.dart';
 import 'package:Qurbani/utils/logger.dart';
 import 'package:flutter/material.dart';
+import '../../utils/ui_helpers.dart';
 import 'package:Qurbani/services/admin_order_service.dart';
 import 'package:Qurbani/theme/theme.dart';
 
@@ -273,7 +274,7 @@ class _AdminOrdersPageState extends State<AdminOrdersPage>
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: safeScrollPadding(context, top: 0),
       itemCount: filteredOrders.length,
       itemBuilder: (context, index) {
         final data = filteredOrders[index];

@@ -1,5 +1,6 @@
 import 'package:Qurbani/utils/logger.dart';
 import 'package:flutter/material.dart';
+import '../../utils/ui_helpers.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -233,7 +234,7 @@ class _AdminSpecialRequestsPageState extends State<AdminSpecialRequestsPage> {
                 : requests.isEmpty
                 ? const Center(child: Text("No requests found."))
                 : ListView.builder(
-                    padding: const EdgeInsets.all(16),
+                    padding: safeScrollPadding(context, top: 16),
                     itemCount: requests.length,
                     itemBuilder: (context, index) {
                       final request = requests[index];

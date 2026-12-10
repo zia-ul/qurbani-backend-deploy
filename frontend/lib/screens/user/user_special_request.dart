@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/ui_helpers.dart';
 import 'package:Qurbani/services/request_service.dart';
 import 'package:intl/intl.dart';
 import 'package:Qurbani/theme/theme.dart';
@@ -71,7 +72,7 @@ class _MySpecialRequestsPageState extends State<MySpecialRequestsPage> {
           }
 
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: safeScrollPadding(context, top: 16),
             itemCount: requests.length,
             itemBuilder: (context, index) {
               final request = requests[index];

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/ui_helpers.dart';
 import 'package:intl/intl.dart';
 import 'package:Qurbani/utils/logger.dart';
 import 'package:Qurbani/services/order_service.dart';
@@ -114,7 +115,7 @@ class _AnimalOrdersPageState extends State<AnimalOrdersPage> {
           return RefreshIndicator(
             onRefresh: _refresh,
             child: ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: safeScrollPadding(context, top: 16),
               itemCount: orders.length,
               itemBuilder: (context, index) {
                 final order = orders[index];

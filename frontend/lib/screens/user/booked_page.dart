@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/ui_helpers.dart';
 import 'package:intl/intl.dart';
 import 'package:Qurbani/screens/user/product_details_page.dart';
 import 'package:Qurbani/services/order_service.dart';
@@ -117,7 +118,7 @@ class _BookedPageState extends State<BookedPage> {
                     child: Text("You have not placed any orders yet."),
                   )
                 : ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 20),
+                    padding: safeScrollPadding(context, horizontal: 0, top: 0),
                     itemCount: filteredOrders.length,
                     itemBuilder: (_, i) => _buildOrderCard(
                       filteredOrders[i],

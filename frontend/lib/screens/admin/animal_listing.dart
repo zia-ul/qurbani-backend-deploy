@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:Qurbani/screens/admin/add_animal_details.dart';
 import 'package:Qurbani/screens/admin/barcode_page.dart';
 import 'package:flutter/material.dart';
+import '../../utils/ui_helpers.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -184,7 +185,7 @@ class _AnimalListingPageState extends State<AnimalListingPage> {
           ? const Center(child: Text("No animals found."))
           : ListView.builder(
               controller: _scrollController,
-              padding: const EdgeInsets.all(16),
+              padding: safeScrollPadding(context, top: 16),
               itemCount: animals.length + (hasMore ? 1 : 0),
               itemBuilder: (context, index) {
                 if (index == animals.length) {
