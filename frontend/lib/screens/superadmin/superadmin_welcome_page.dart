@@ -4,6 +4,7 @@ library;
 
 import 'package:Qurbani/drawer.dart';
 import 'package:flutter/material.dart';
+import '../../utils/ui_helpers.dart';
 import 'package:Qurbani/screens/superadmin/services/super_admin_services.dart';
 import 'package:Qurbani/screens/superadmin/admin_details.dart';
 import 'package:Qurbani/theme/theme.dart';
@@ -280,12 +281,7 @@ class _SuperAdminDashboardState extends State<SuperAdminDashboard> {
                 : _users.isEmpty
                 ? const Center(child: Text('No users found'))
                 : ListView.builder(
-                    padding: EdgeInsets.fromLTRB(
-                      16,
-                      0,
-                      16,
-                      MediaQuery.of(context).padding.bottom + 32,
-                    ),
+                    padding: safeScrollPadding(context, top: 0),
                     itemCount: _users.length,
                     itemBuilder: (_, i) => _userListItem(_users[i]),
                   ),

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../../utils/ui_helpers.dart';
 import 'package:http/http.dart' as http;
 import 'package:Qurbani/screens/user/admin_profile.dart';
 import 'package:Qurbani/theme/theme.dart';
@@ -138,12 +139,7 @@ class _AdminDirectoryPageState extends State<AdminDirectoryPage> {
 
                 return GridView.builder(
                   key: ValueKey(searchText),
-                  padding: EdgeInsets.fromLTRB(
-                    12,
-                    12,
-                    12,
-                    MediaQuery.of(context).padding.bottom + 32,
-                  ),
+                  padding: safeScrollPadding(context, horizontal: 12),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     childAspectRatio: 0.69,
