@@ -280,7 +280,12 @@ class _SuperAdminDashboardState extends State<SuperAdminDashboard> {
                 : _users.isEmpty
                 ? const Center(child: Text('No users found'))
                 : ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: EdgeInsets.fromLTRB(
+                      16,
+                      0,
+                      16,
+                      MediaQuery.of(context).padding.bottom + 32,
+                    ),
                     itemCount: _users.length,
                     itemBuilder: (_, i) => _userListItem(_users[i]),
                   ),
