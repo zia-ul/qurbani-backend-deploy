@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const crypto = require("crypto");
 const db = require("../config/db");
-const authMiddleware = require("../middleware/auth");
+const authMiddleware = require("../middleware/authmiddleware");
 const { sendNotification } = require("../utils/notificationHelper");
 const { sendDailySaleOrderEmail } = require("../daily_sale/email_notifier");
 
