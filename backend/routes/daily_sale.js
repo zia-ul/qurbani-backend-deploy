@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const db = require("../config/db");
 const authMiddleware = require("../middleware/auth");
 const { sendNotification } = require("../utils/notificationHelper");
+const { sendDailySaleOrderEmail } = require("../daily_sale/email_notifier");
 
 // GET /api/daily-sale/items?admin_id=...
 router.get("/items", authMiddleware, async (req, res) => {
@@ -118,6 +119,27 @@ router.post("/orders", authMiddleware, async (req, res) => {
     });
 
     await conn.commit();
+
+    // Fetch admin & customer emails and send via self-hosted email server (non-blocking)
+    db.query("SELECT id, email FROM users WHERE id IN (?, ?)", [
+      item.admin_id,
+      userId,
+    ])
+      .then(([users]) => {
+        const adminEmail = users.find((u) => u.id === item.admin_id)?.email;
+        const customerEmail = users.find((u) => u.id === userId)?.email;
+        return sendDailySaleOrderEmail({
+          adminEmail,
+          customerEmail,
+          orderId,
+          animalType: item.animal_type,
+          cutType: item.cut_type,
+          weightKg: weight_kg,
+          totalPrice,
+        });
+      })
+      .catch((e) => console.error("Daily sale email lookup failed:", e.message));
+
     res.status(201).json({
       message: "Daily meat order placed successfully",
       orderId,
